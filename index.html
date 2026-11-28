@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071b34" />
+  <meta name="description"
+    content="UniGlobe Infra Private Limited. Infrastructure and electrical solutions from Nagpur, Maharashtra. Driven by Quality, Defined by Trust." />
+  <title>UniGlobe Infra Pvt. Ltd. | Infrastructure & Electrical Solutions</title>
+
+  <!-- Tailwind CSS CDN: convenient for this static website demo. For production, use Tailwind CLI/Vite build. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#071b34',
+            ink2: '#0d2948',
+            gold: '#c5a15b',
+            goldlight: '#e8d3a4',
+            mist: '#f4f6f8'
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Manrope', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 20px 60px rgba(7, 27, 52, .10)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .hero-bg {
+      background-image: linear-gradient(90deg, rgba(4, 17, 33, .96) 0%, rgba(4, 17, 33, .83) 47%, rgba(4, 17, 33, .25) 100%),
+        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=88');
+      background-position: center;
+      background-size: cover;
+    }
+
+    .grid-pattern {
+      background-image: linear-gradient(rgba(197, 161, 91, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(197, 161, 91, .08) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .service-card:hover .service-icon {
+      transform: translateY(-4px) rotate(-4deg);
+      background: #c5a15b;
+      color: #071b34;
+    }
+
+    .service-icon {
+      transition: .25s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-white text-slate-800 antialiased">
+
+  <!-- Utility bar -->
+  <div class="hidden sm:block bg-[#041326] text-slate-300 text-xs">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-2.5 lg:px-8">
+      <p>Nagpur, Maharashtra, India</p>
+      <div class="flex items-center gap-6">
+        <a class="transition hover:text-goldlight" href="mailto:projects@uniglobeinfra.in">projects@uniglobeinfra.in</a>
+        <a class="transition hover:text-goldlight" href="tel:+918390000435">+91 83900 00435</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-xl">
+    <div class="mx-auto flex h-[78px] max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
+      <a href="#home" class="flex shrink-0 items-center gap-2.5" aria-label="UniGlobe Infra home">
+        <img src="assets/uniglobe-logo.png" alt="UniGlobe logo"
+          class="h-12 w-12 rounded-full object-contain sm:h-[54px] sm:w-[54px]" />
+        <span class="leading-tight">
+          <span
+            class="font-display block text-[19px] font-extrabold tracking-tight text-ink sm:text-[22px]">UniGlobe</span>
+          <span class="mt-0.5 block text-[9px] font-extrabold tracking-[.23em] text-gold sm:text-[10px]">INFRA PVT.
+            LTD.</span>
+        </span>
+      </a>
+
+      <nav id="desktopNav"
+        class="hidden items-center gap-7 text-[11px] font-bold tracking-[.11em] text-slate-600 lg:flex">
+        <a class="hover:text-gold" href="#home">HOME</a>
+        <a class="hover:text-gold" href="#about">ABOUT</a>
+        <a class="hover:text-gold" href="#services">SERVICES</a>
+        <a class="hover:text-gold" href="#approach">OUR APPROACH</a>
+        <a class="hover:text-gold" href="#contact">CONTACT</a>
+      </nav>
+
+      <a href="#contact"
+        class="hidden items-center gap-2 bg-gold px-5 py-3 text-[11px] font-extrabold tracking-wider text-ink transition hover:-translate-y-0.5 hover:bg-goldlight lg:inline-flex">
+        LET'S CONNECT <span aria-hidden="true">↗</span>
+      </a>
+
+      <button id="menuBtn"
+        class="inline-flex h-11 w-11 items-center justify-center border border-slate-200 text-ink lg:hidden"
+        aria-label="Open menu" aria-expanded="false">
+        <svg id="menuIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+    <nav id="mobileNav" class="hidden border-t border-slate-100 bg-white px-5 py-4 shadow-lg lg:hidden">
+      <div class="mx-auto flex max-w-7xl flex-col gap-1 text-sm font-bold text-slate-700">
+        <a class="mobile-link px-3 py-3 hover:bg-mist" href="#home">Home</a>
+        <a class="mobile-link px-3 py-3 hover:bg-mist" href="#about">About</a>
+        <a class="mobile-link px-3 py-3 hover:bg-mist" href="#services">Services</a>
+        <a class="mobile-link px-3 py-3 hover:bg-mist" href="#approach">Our Approach</a>
+        <a class="mobile-link px-3 py-3 hover:bg-mist" href="#contact">Contact</a>
+        <a class="mt-2 bg-gold px-4 py-3 text-center text-xs font-extrabold tracking-wider text-ink"
+          href="#contact">LET'S CONNECT ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero-bg relative isolate overflow-hidden text-white">
+      <div class="absolute inset-0 -z-10 grid-pattern opacity-40"></div>
+      <div class="mx-auto grid min-h-[650px] max-w-7xl items-center px-5 py-24 lg:min-h-[700px] lg:px-8">
+        <div class="max-w-3xl reveal">
+          <div
+            class="mb-7 inline-flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[.25em] text-goldlight sm:text-xs">
+            <span class="h-px w-10 bg-gold"></span> Infrastructure · Electrical · Execution
+          </div>
+          <h1 class="font-display text-4xl font-extrabold leading-[1.08] tracking-[-.045em] sm:text-6xl lg:text-[76px]">
+            Building the systems<br class="hidden sm:block"> that <span class="text-goldlight">move us forward.</span>
+          </h1>
+          <p class="mt-7 max-w-xl text-sm leading-8 text-slate-300 sm:text-base">
+            Reliable infrastructure and electrical solutions, shaped by thoughtful planning, disciplined execution and a
+            commitment to quality at every stage.
+          </p>
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <a href="#contact"
+              class="inline-flex items-center justify-center gap-3 bg-gold px-7 py-4 text-[11px] font-extrabold tracking-[.12em] text-ink transition hover:-translate-y-1 hover:bg-goldlight">
+              DISCUSS YOUR PROJECT <span class="text-base">↗</span>
+            </a>
+            <a href="#services"
+              class="inline-flex items-center gap-3 text-[11px] font-bold tracking-[.12em] text-white hover:text-goldlight">
+              EXPLORE OUR CAPABILITIES <span class="text-lg text-gold">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div
+        class="absolute bottom-8 right-8 hidden border-l border-gold pl-4 text-[10px] font-bold leading-6 tracking-[.2em] text-slate-300 xl:block">
+        DRIVEN BY QUALITY<br>DEFINED BY TRUST
+      </div>
+      <div class="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-gold via-goldlight to-transparent"></div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="bg-ink text-white">
+      <div
+        class="mx-auto grid max-w-7xl divide-y divide-white/10 px-5 py-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-8">
+        <div class="py-4 sm:py-2 sm:pr-8">
+          <p class="font-display text-xs font-extrabold tracking-wider text-goldlight">QUALITY-LED EXECUTION</p>
+          <p class="mt-1.5 text-xs text-slate-400">Attention to detail at every project stage</p>
+        </div>
+        <div class="py-4 sm:px-8 sm:py-2">
+          <p class="font-display text-xs font-extrabold tracking-wider text-goldlight">ENGINEERING MINDSET</p>
+          <p class="mt-1.5 text-xs text-slate-400">Practical planning. Responsible delivery.</p>
+        </div>
+        <div class="py-4 sm:py-2 sm:pl-8">
+          <p class="font-display text-xs font-extrabold tracking-wider text-goldlight">BUILT ON TRUST</p>
+          <p class="mt-1.5 text-xs text-slate-400">Clear communication and accountability</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="overflow-hidden py-20 sm:py-28">
+      <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:gap-24 lg:px-8">
+        <div class="relative reveal">
+          <div class="absolute -bottom-5 -left-5 -z-10 h-full w-full border border-gold"></div>
+          <img class="h-[340px] w-full object-cover sm:h-[490px]"
+            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85"
+            alt="Construction and infrastructure worksite" loading="lazy">
+          <div
+            class="absolute -bottom-5 right-4 max-w-[220px] bg-ink px-6 py-5 text-white shadow-soft sm:right-[-22px]">
+            <p class="font-display text-sm font-extrabold tracking-wider text-goldlight">UNIGLOBE INFRA</p>
+            <p class="mt-2 text-xs leading-6 text-slate-300">Driven by Quality, Defined by Trust.</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[.25em] text-[#a47d38]"><span
+              class="h-px w-9 bg-gold"></span> Who We Are</p>
+          <h2 class="font-display mt-5 text-3xl font-extrabold leading-tight tracking-[-.04em] text-ink sm:text-5xl">
+            Infrastructure built around reliability.</h2>
+          <p class="mt-6 text-sm leading-8 text-slate-500">UniGlobe Infra Private Limited is a Nagpur-based company
+            focused on infrastructure and electrical installation opportunities. We believe strong outcomes begin with
+            clear planning, capable coordination and a consistent focus on quality.</p>
+          <p class="mt-4 text-sm leading-8 text-slate-500">Our approach is simple: understand the requirement, plan
+            responsibly and work towards dependable project execution.</p>
+          <div class="mt-7 space-y-3 border-t border-slate-100 pt-5 text-sm font-semibold text-slate-700">
+            <p><span class="mr-3 text-gold">✦</span> Quality-focused project mindset</p>
+            <p><span class="mr-3 text-gold">✦</span> Professional coordination and communication</p>
+            <p><span class="mr-3 text-gold">✦</span> Commitment to safety and responsible execution</p>
+          </div>
+          <a href="#contact"
+            class="mt-8 inline-flex items-center gap-3 text-[11px] font-extrabold tracking-widest text-ink hover:text-[#a47d38]">GET
+            TO KNOW US <span class="text-lg text-gold">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="bg-mist py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal mb-12 max-w-2xl">
+          <p class="flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[.25em] text-[#a47d38]"><span
+              class="h-px w-9 bg-gold"></span> What We Do</p>
+          <h2 class="font-display mt-5 text-3xl font-extrabold tracking-[-.04em] text-ink sm:text-5xl">Capabilities for
+            essential infrastructure.</h2>
+          <p class="mt-5 text-sm leading-8 text-slate-500">Explore the service categories below. The final service list
+            should be aligned with the company's confirmed technical capabilities and actual scope of work.</p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <article
+            class="service-card reveal group border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:border-gold/60 hover:shadow-soft sm:p-8">
+            <div class="flex items-start justify-between">
+              <div
+                class="service-icon grid h-12 w-12 place-items-center border border-[#e8d9b9] text-xl text-[#a47d38]">ϟ
+              </div><span class="font-display text-xs font-bold text-slate-300">01</span>
+            </div>
+            <h3 class="font-display mt-7 text-lg font-extrabold text-ink">Electrical Installation</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-500">Electrical installation and related infrastructure works
+              planned around project specifications and site requirements.</p>
+          </article>
+          <article
+            class="service-card reveal group border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:border-gold/60 hover:shadow-soft sm:p-8">
+            <div class="flex items-start justify-between">
+              <div
+                class="service-icon grid h-12 w-12 place-items-center border border-[#e8d9b9] text-xl text-[#a47d38]">⌂
+              </div><span class="font-display text-xs font-bold text-slate-300">02</span>
+            </div>
+            <h3 class="font-display mt-7 text-lg font-extrabold text-ink">Civil & Infrastructure</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-500">Coordinated civil and infrastructure support for
+              development, utility and built-environment projects.</p>
+          </article>
+          <article
+            class="service-card reveal group border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:border-gold/60 hover:shadow-soft sm:p-8">
+            <div class="flex items-start justify-between">
+              <div
+                class="service-icon grid h-12 w-12 place-items-center border border-[#e8d9b9] text-xl text-[#a47d38]">▤
+              </div><span class="font-display text-xs font-bold text-slate-300">03</span>
+            </div>
+            <h3 class="font-display mt-7 text-lg font-extrabold text-ink">Project Execution</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-500">Structured work planning, site coordination and execution
+              support with a focus on quality and timelines.</p>
+          </article>
+          <article
+            class="service-card reveal group border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:border-gold/60 hover:shadow-soft sm:p-8">
+            <div class="flex items-start justify-between">
+              <div
+                class="service-icon grid h-12 w-12 place-items-center border border-[#e8d9b9] text-xl text-[#a47d38]">⌁
+              </div><span class="font-display text-xs font-bold text-slate-300">04</span>
+            </div>
+            <h3 class="font-display mt-7 text-lg font-extrabold text-ink">Utility Works</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-500">Infrastructure utility solutions shaped to the scope,
+              technical requirements and compliance needs of each project.</p>
+          </article>
+          <article
+            class="service-card reveal group border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:border-gold/60 hover:shadow-soft sm:p-8">
+            <div class="flex items-start justify-between">
+              <div
+                class="service-icon grid h-12 w-12 place-items-center border border-[#e8d9b9] text-xl text-[#a47d38]">⚙
+              </div><span class="font-display text-xs font-bold text-slate-300">05</span>
+            </div>
+            <h3 class="font-display mt-7 text-lg font-extrabold text-ink">Industrial Support</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-500">Practical infrastructure support for industrial
+              environments, facilities and associated development work.</p>
+          </article>
+          <article
+            class="service-card reveal group border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:border-gold/60 hover:shadow-soft sm:p-8">
+            <div class="flex items-start justify-between">
+              <div
+                class="service-icon grid h-12 w-12 place-items-center border border-[#e8d9b9] text-xl text-[#a47d38]">▣
+              </div><span class="font-display text-xs font-bold text-slate-300">06</span>
+            </div>
+            <h3 class="font-display mt-7 text-lg font-extrabold text-ink">Institutional Projects</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-500">Project coordination for institutional and public-sector
+              requirements, subject to applicable eligibility and scope.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Approach -->
+    <section id="approach" class="relative overflow-hidden bg-ink py-20 text-white sm:py-28">
+      <div
+        class="absolute -right-20 -top-28 select-none font-display text-[420px] font-extrabold leading-none text-white/[.025]">
+        U</div>
+      <div class="relative mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-2 lg:items-center lg:gap-24 lg:px-8">
+        <div class="reveal">
+          <p class="flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[.25em] text-goldlight"><span
+              class="h-px w-9 bg-gold"></span> The UniGlobe Approach</p>
+          <h2 class="font-display mt-5 text-3xl font-extrabold leading-tight tracking-[-.04em] sm:text-5xl">Good
+            infrastructure starts with getting the fundamentals right.</h2>
+          <p class="mt-6 text-sm leading-8 text-slate-300">From understanding the brief to coordinating on-site
+            activity, every project deserves a considered approach. We aim to keep communication clear, priorities
+            aligned and quality in focus.</p>
+          <a href="#contact"
+            class="mt-8 inline-flex items-center gap-3 bg-gold px-6 py-4 text-[11px] font-extrabold tracking-widest text-ink transition hover:bg-goldlight">START
+            A CONVERSATION <span>↗</span></a>
+        </div>
+        <div class="grid grid-cols-2 gap-x-7 gap-y-9 reveal">
+          <div class="border-t border-white/20 pt-5">
+            <p class="font-display text-sm font-extrabold text-goldlight">01 / Understand</p>
+            <p class="mt-3 text-xs leading-6 text-slate-400">Clarify requirements, scope and project expectations.</p>
+          </div>
+          <div class="border-t border-white/20 pt-5">
+            <p class="font-display text-sm font-extrabold text-goldlight">02 / Plan</p>
+            <p class="mt-3 text-xs leading-6 text-slate-400">Coordinate resources, timelines and execution priorities.
+            </p>
+          </div>
+          <div class="border-t border-white/20 pt-5">
+            <p class="font-display text-sm font-extrabold text-goldlight">03 / Execute</p>
+            <p class="mt-3 text-xs leading-6 text-slate-400">Keep quality, safety and site coordination in focus.</p>
+          </div>
+          <div class="border-t border-white/20 pt-5">
+            <p class="font-display text-sm font-extrabold text-goldlight">04 / Deliver</p>
+            <p class="mt-3 text-xs leading-6 text-slate-400">Work towards dependable outcomes and clear handover.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow -->
+    <section class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal mb-12 max-w-2xl">
+          <p class="flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[.25em] text-[#a47d38]"><span
+              class="h-px w-9 bg-gold"></span> How We Work</p>
+          <h2 class="font-display mt-5 text-3xl font-extrabold tracking-[-.04em] text-ink sm:text-5xl">A clear process.
+            A dependable partnership.</h2>
+          <p class="mt-5 text-sm leading-8 text-slate-500">A proposed project workflow to keep every stage focused,
+            coordinated and transparent.</p>
+        </div>
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal border-t-2 border-slate-200 pt-5"><span
+              class="font-display text-3xl font-extrabold text-gold">01</span>
+            <h3 class="font-display mt-4 font-extrabold text-ink">Consultation</h3>
+            <p class="mt-2 text-sm leading-7 text-slate-500">Understand the project brief, site context and desired
+              outcomes.</p>
+          </div>
+          <div class="reveal border-t-2 border-slate-200 pt-5"><span
+              class="font-display text-3xl font-extrabold text-gold">02</span>
+            <h3 class="font-display mt-4 font-extrabold text-ink">Planning</h3>
+            <p class="mt-2 text-sm leading-7 text-slate-500">Define scope, responsibilities, resources and key
+              milestones.</p>
+          </div>
+          <div class="reveal border-t-2 border-slate-200 pt-5"><span
+              class="font-display text-3xl font-extrabold text-gold">03</span>
+            <h3 class="font-display mt-4 font-extrabold text-ink">Coordination</h3>
+            <p class="mt-2 text-sm leading-7 text-slate-500">Align teams and monitor progress against agreed
+              requirements.</p>
+          </div>
+          <div class="reveal border-t-2 border-slate-200 pt-5"><span
+              class="font-display text-3xl font-extrabold text-gold">04</span>
+            <h3 class="font-display mt-4 font-extrabold text-ink">Handover</h3>
+            <p class="mt-2 text-sm leading-7 text-slate-500">Review deliverables and close out the agreed project scope.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="relative overflow-hidden bg-ink py-16 text-white">
+      <div class="absolute inset-0 opacity-20"
+        style="background:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1800&q=80') center/cover">
+      </div>
+      <div
+        class="relative mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+        <div>
+          <h2 class="font-display text-2xl font-extrabold tracking-tight sm:text-4xl">Have an infrastructure project in
+            mind?</h2>
+          <p class="mt-3 text-sm text-slate-300">Let's discuss your requirements and explore how we can work together.
+          </p>
+        </div>
+        <a href="#contact"
+          class="inline-flex shrink-0 items-center justify-center gap-3 bg-gold px-7 py-4 text-[11px] font-extrabold tracking-widest text-ink transition hover:bg-goldlight">CONTACT
+          UNIGLOBE <span>↗</span></a>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.85fr_1.15fr] lg:gap-24 lg:px-8">
+        <div class="reveal">
+          <p class="flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[.25em] text-[#a47d38]"><span
+              class="h-px w-9 bg-gold"></span> Get In Touch</p>
+          <h2 class="font-display mt-5 text-3xl font-extrabold leading-tight tracking-[-.04em] text-ink sm:text-5xl">
+            Let's build something dependable.</h2>
+          <p class="mt-5 text-sm leading-8 text-slate-500">Share a few details about your requirement. Our team can
+            connect with you to understand the project scope and next steps.</p>
+          <div class="mt-9 space-y-7">
+            <div class="flex gap-4"><span
+                class="grid h-10 w-10 shrink-0 place-items-center border border-[#eadfc9] text-lg text-[#a47d38]">☎</span>
+              <div>
+                <p class="text-[10px] font-extrabold tracking-widest text-slate-400">CALL US</p><a
+                  class="mt-1 block text-sm font-bold text-ink hover:text-gold" href="tel:+918390000435">+91 83900
+                  00435</a>
+              </div>
+            </div>
+            <div class="flex gap-4"><span
+                class="grid h-10 w-10 shrink-0 place-items-center border border-[#eadfc9] text-lg text-[#a47d38]">✉</span>
+              <div>
+                <p class="text-[10px] font-extrabold tracking-widest text-slate-400">EMAIL</p><a
+                  class="mt-1 block text-sm font-bold text-ink hover:text-gold"
+                  href="mailto:projects@uniglobeinfra.in">projects@uniglobeinfra.in</a>
+              </div>
+            </div>
+            <div class="flex gap-4"><span
+                class="grid h-10 w-10 shrink-0 place-items-center border border-[#eadfc9] text-lg text-[#a47d38]">⌖</span>
+              <div>
+                <p class="text-[10px] font-extrabold tracking-widest text-slate-400">LOCATION</p>
+                <p class="mt-1 text-sm leading-6 text-ink">Plot No. 2, D.R. Nivas, Krupa Nagar,<br>Godhani Road,
+                  Zingabai Takli,<br>Nagpur, Maharashtra – 440030</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form id="contactForm" class="reveal bg-mist p-6 sm:p-9">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div><label for="name" class="mb-2 block text-[10px] font-extrabold tracking-widest text-slate-600">YOUR
+                NAME</label><input id="name" name="name" required placeholder="Enter your name"
+                class="w-full border border-slate-200 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-gold">
+            </div>
+            <div><label for="phone" class="mb-2 block text-[10px] font-extrabold tracking-widest text-slate-600">PHONE
+                NUMBER</label><input id="phone" name="phone" required type="tel" placeholder="+91"
+                class="w-full border border-slate-200 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-gold">
+            </div>
+          </div>
+          <div class="mt-5"><label for="email"
+              class="mb-2 block text-[10px] font-extrabold tracking-widest text-slate-600">EMAIL ADDRESS</label><input
+              id="email" name="email" type="email" placeholder="you@company.com"
+              class="w-full border border-slate-200 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-gold">
+          </div>
+          <div class="mt-5"><label for="service"
+              class="mb-2 block text-[10px] font-extrabold tracking-widest text-slate-600">PROJECT
+              REQUIREMENT</label><select id="service" name="service"
+              class="w-full border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-500 outline-none focus:border-gold">
+              <option value="">Select project requirement</option>
+              <option>Electrical installation</option>
+              <option>Infrastructure works</option>
+              <option>Project enquiry</option>
+              <option>Other</option>
+            </select></div>
+          <div class="mt-5"><label for="message"
+              class="mb-2 block text-[10px] font-extrabold tracking-widest text-slate-600">MESSAGE</label><textarea
+              id="message" name="message" rows="4" placeholder="Tell us briefly about your project..."
+              class="w-full resize-y border border-slate-200 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-gold"></textarea>
+          </div>
+          <button type="submit"
+            class="mt-5 flex w-full items-center justify-center gap-3 bg-ink px-6 py-4 text-[11px] font-extrabold tracking-widest text-white transition hover:bg-ink2">SUBMIT
+            ENQUIRY <span class="text-goldlight">↗</span></button>
+          <p id="formNote" class="mt-3 hidden text-xs leading-5 text-slate-500">Demo form only. Connect this form to
+            EmailJS, FormSubmit or your backend before publishing.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#041326] text-white">
+    <div class="mx-auto max-w-7xl px-5 pb-7 pt-14 lg:px-8">
+      <div class="flex flex-col justify-between gap-12 border-b border-white/10 pb-10 md:flex-row">
+        <div class="max-w-sm">
+          <a href="#home" class="inline-flex items-center gap-3">
+            <img src="assets/uniglobe-logo.png" alt="UniGlobe logo" class="h-14 w-14 rounded-full object-contain">
+            <span class="leading-tight"><span
+                class="font-display block text-2xl font-extrabold tracking-tight">UniGlobe</span><span
+                class="mt-1 block text-[10px] font-extrabold tracking-[.23em] text-goldlight">INFRA PVT.
+                LTD.</span></span>
+          </a>
+          <p class="mt-5 text-xs leading-7 text-slate-400">Driven by Quality, Defined by Trust. Infrastructure and
+            electrical solutions from Nagpur, Maharashtra.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-12 sm:gap-20">
+          <div>
+            <p class="mb-5 text-[10px] font-extrabold tracking-[.2em] text-goldlight">QUICK LINKS</p>
+            <div class="space-y-3 text-xs text-slate-400"><a class="block hover:text-white" href="#about">About Us</a><a
+                class="block hover:text-white" href="#services">Services</a><a class="block hover:text-white"
+                href="#approach">Our Approach</a><a class="block hover:text-white" href="#contact">Contact</a></div>
+          </div>
+          <div>
+            <p class="mb-5 text-[10px] font-extrabold tracking-[.2em] text-goldlight">CONTACT</p>
+            <div class="space-y-3 text-xs text-slate-400"><a class="block hover:text-white" href="tel:+918390000435">+91
+                83900 00435</a><a class="block break-all hover:text-white"
+                href="mailto:projects@uniglobeinfra.in">projects@uniglobeinfra.in</a>
+              <p>Nagpur, Maharashtra</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2 pt-6 text-[10px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span id="year"></span> UniGlobe Infra Private Limited. All rights reserved.</p>
+        <p>CIN: U43219MH2025PTC441737</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileNav.classList.contains('hidden');
+      mobileNav.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+      menuBtn.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+    });
+    document.querySelectorAll('.mobile-link, #mobileNav a[href="#contact"]').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('contactForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      document.getElementById('formNote').classList.remove('hidden');
+      document.getElementById('formNote').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+
+</html>
